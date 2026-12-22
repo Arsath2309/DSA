@@ -1,17 +1,18 @@
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.HashMap;
 
 public class Day3 {
     public int[] twoSum(int[] arr, int target){
-      for (int i = 0; i < arr.length; i++) {
-        for (int j = i+1; j < arr.length; j++) {
-          if(target == arr[i] + arr[j]){
-            return new int[] {i,j};
-          }
+        HashMap<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < arr.length; i++) {
+           int diff = target - arr[i];
+           if(seen.containsKey(diff)){
+              return new int[]{seen.get(diff),i}; 
+           }
+            seen.put(arr[i], i);
         }
-      }
 
-      return new int[]{};
+        return new int[]{};
     }
     
     public static void main(String[] args) {
